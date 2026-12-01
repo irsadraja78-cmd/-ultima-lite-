@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import AppSidebar from "./AppSidebar";
 
 const PUBLIC_PATHS = new Set([
+  "/login",
   "/",
   "/signup",
   "/verify-otp",

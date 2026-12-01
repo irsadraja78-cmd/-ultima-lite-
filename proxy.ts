@@ -3,6 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 
 
 const PUBLIC_PATHS = new Set([
+  "/login",
   "/",
   "/signup",
   "/verify-otp",
@@ -49,13 +50,13 @@ export async function proxy(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
 
   if (!isPublicPath(pathname) && !user) {
-    const loginUrl = new URL("/", request.url);
+    const loginUrl = new URL("/login", request.url);
     loginUrl.searchParams.set("redirect", pathname);
 
     return NextResponse.redirect(loginUrl);
   }
 
-  if (user && (pathname === "/" || pathname === "/signup")) {
+  if (user && (pathname === "/login" || pathname === "/signup")) {
     return NextResponse.redirect(new URL("/dashboard", request.url));
   }
 

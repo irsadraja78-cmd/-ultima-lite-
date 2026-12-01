@@ -39,6 +39,7 @@
   "exclude": [
     "node_modules",
     "automatic-checker-archive-*",
-    "automatic-checker-removal-backup-*"
+    "automatic-checker-removal-backup-*",
+    "backup-before-home-*/**/*"
   ]
 }

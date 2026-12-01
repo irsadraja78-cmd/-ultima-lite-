@@ -68,3 +68,7 @@ ultima_lite_inventory.txt
 *.backup*
 *.before-*
 *.backup-*
+
+# Local development backups
+backup-before-home-*/
+*.before-progress-removal
